@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive WebGL/WebGPU shader playground — experiment with GLSL in real-time">
+  <title>Shader Playground — The Lab</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <a href="https://thelab.dev" class="logo" target="_blank">
+        <span class="logo-text">THE LAB</span>
+        <span class="logo-badge">EXP.03</span>
+      </a>
+      <h1 class="title">Shader Playground</h1>
+      <div class="api-badge" id="api-badge">WebGL 2</div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Shader gallery sidebar -->
+      <aside class="gallery" id="gallery">
+        <h2 class="gallery-title">Shaders</h2>
+        <nav class="gallery-list" id="gallery-list">
+          <!-- Populated by JS -->
+        </nav>
+      </aside>
+
+      <!-- Shader preview -->
+      <section class="preview" id="preview-section">
+        <canvas id="canvas"></canvas>
+        <div class="preview-controls">
+          <button class="control-btn" id="fullscreen-btn" title="Fullscreen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+          </button>
+          <button class="control-btn" id="pause-btn" title="Pause">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+        </div>
+        <div class="error-overlay" id="error-overlay">
+          <pre id="error-message"></pre>
+        </div>
+      </section>
+
+      <!-- Editor panel -->
+      <section class="editor-panel" id="editor-panel">
+        <div class="editor-header">
+          <div class="editor-tabs">
+            <button class="tab active" data-tab="fragment">Fragment</button>
+            <button class="tab" data-tab="vertex">Vertex</button>
+          </div>
+          <button class="reset-btn" id="reset-btn">Reset</button>
+        </div>
+        <div class="editor-container" id="editor-container"></div>
+
+        <!-- Uniforms panel -->
+        <div class="uniforms-panel" id="uniforms-panel">
+          <h3 class="uniforms-title">Uniforms</h3>
+          <div class="uniforms-list" id="uniforms-list">
+            <!-- Populated by JS based on shader -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
